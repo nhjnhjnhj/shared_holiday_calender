@@ -1,34 +1,56 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import type { TodoItem } from './interface'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [todos, setTodos] = useState<TodoItem[]>([
+    { id: 1, text: '月曜日', completed: false },
+    { id: 2, text: '火曜日', completed: false },
+    { id: 3, text: '水曜日', completed: false },
+    { id: 4, text: '木曜日', completed: false },
+    { id: 5, text: '金曜日', completed: false },
+    { id: 6, text: '土曜日', completed: false },
+    { id: 7, text: '日曜日', completed: false },
+  ])
+
+  const toggleTodo = (id: number) => {
+    setTodos(todos.map(todo =>
+      todo.id === id ? { ...todo, completed: !todo.completed } : todo
+    ))
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="app">
+      <div className="container">
+        <header className="header">
+          <div className="header-content">
+            <h1 className="title">学習チェックリスト</h1>
+          </div>
+        </header>
+
+        <h2 className="todo-list-title">曜日選択</h2>
+        <div className="todo-section">
+          <div className="todo-list">
+            {todos.map((todo) => (
+              <label key={todo.id} className="todo-item">
+                <input
+                  type="checkbox"
+                  checked={todo.completed}
+                  onChange={() => toggleTodo(todo.id)}
+                  className="checkbox"
+                />
+                <span className={`todo-text ${todo.completed ? 'completed' : ''}`}>
+                  {todo.text}
+                </span>
+                <span className="checkmark">
+                  {todo.completed && '✓'}
+                </span>
+              </label>
+            ))}
+          </div>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </div>
   )
 }
 
